@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أحبُّ اللغة العربية 1 · لعبة الدرس أَعْرِفُ الْأَعْدَاد: I Know the Numbers</title>
+<title>أحبُّ اللغة العربية 1 · لعبة الدرس الثَّالِثَ عَشَرَ: أَعْرِفُ الْأَعْدَاد</title>
 <meta name="theme-color" content="#ffe9c7">
 <style>
   :root{
@@ -148,7 +148,7 @@
   <section id="start" class="screen">
     <div class="start-card">
       <div class="start-emoji">👋</div>
-      <h1>لُعْبَةُ الدَّرْسِ</h1>
+      <h1>لُعْبَةُ الدَّرْسِ الثَّالِثَ عَشَرَ</h1>
       <p class="sub">أَعْرِفُ الْأَعْدَاد · I Know the Numbers<br>مِنْ كِتَابِ «أحبُّ اللغة العربية» — الكتاب الأول</p>
       <ul class="hint-list">
         <li>اِنْظُرْ إِلَى الصُّورَةِ وَاخْتَرِ الْكَلِمَةَ الصَّحِيحَة</li>
@@ -197,257 +197,7 @@
   "use strict";
 
   /* ================= بيانات اللعبة ================= */
-  var QUESTIONS = [
-  {
-    "type": "pic",
-    "img": "cars1",
-    "q": "كَمْ سَيَّارَة؟",
-    "en": "How many cars?",
-    "word": "وَاحِد",
-    "opts": [
-      "وَاحِد",
-      "اِثْنَان",
-      "ثَلَاثَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "cars2",
-    "q": "كَمْ سَيَّارَة؟",
-    "en": "How many cars?",
-    "word": "اِثْنَان",
-    "opts": [
-      "اِثْنَان",
-      "ثَلَاثَة",
-      "أَرْبَعَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "cars3",
-    "q": "كَمْ سَيَّارَة؟",
-    "en": "How many cars?",
-    "word": "ثَلَاثَة",
-    "opts": [
-      "ثَلَاثَة",
-      "أَرْبَعَة",
-      "خَمْسَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "cars4",
-    "q": "كَمْ سَيَّارَة؟",
-    "en": "How many cars?",
-    "word": "أَرْبَعَة",
-    "opts": [
-      "أَرْبَعَة",
-      "خَمْسَة",
-      "سِتَّة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "cars5",
-    "q": "كَمْ سَيَّارَة؟",
-    "en": "How many cars?",
-    "word": "خَمْسَة",
-    "opts": [
-      "خَمْسَة",
-      "أَرْبَعَة",
-      "سِتَّة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "six",
-    "q": "مَا هَذَا الْعَدَد؟",
-    "en": "What number is this?",
-    "word": "سِتَّة",
-    "opts": [
-      "سِتَّة",
-      "سَبْعَة",
-      "تِسْعَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "seven",
-    "q": "مَا هَذَا الْعَدَد؟",
-    "en": "What number is this?",
-    "word": "سَبْعَة",
-    "opts": [
-      "سَبْعَة",
-      "سِتَّة",
-      "ثَمَانِيَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "eight",
-    "q": "مَا هَذَا الْعَدَد؟",
-    "en": "What number is this?",
-    "word": "ثَمَانِيَة",
-    "opts": [
-      "ثَمَانِيَة",
-      "تِسْعَة",
-      "سَبْعَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "nine",
-    "q": "مَا هَذَا الْعَدَد؟",
-    "en": "What number is this?",
-    "word": "تِسْعَة",
-    "opts": [
-      "تِسْعَة",
-      "عَشَرَة",
-      "ثَمَانِيَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "ten",
-    "q": "مَا هَذَا الْعَدَد؟",
-    "en": "What number is this?",
-    "word": "عَشَرَة",
-    "opts": [
-      "عَشَرَة",
-      "تِسْعَة",
-      "سِتَّة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "blue",
-    "q": "مَا لَوْنُ هَذَا؟",
-    "en": "What colour is this?",
-    "word": "أَزْرَق",
-    "opts": [
-      "أَزْرَق",
-      "أَحْمَر",
-      "أَصْفَر"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "yellow",
-    "q": "مَا لَوْنُ هَذَا؟",
-    "en": "What colour is this?",
-    "word": "أَصْفَر",
-    "opts": [
-      "أَصْفَر",
-      "أَخْضَر",
-      "أَزْرَق"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "green",
-    "q": "مَا لَوْنُ هَذَا؟",
-    "en": "What colour is this?",
-    "word": "أَخْضَر",
-    "opts": [
-      "أَخْضَر",
-      "أَحْمَر",
-      "أَسْوَد"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "red",
-    "q": "مَا لَوْنُ هَذَا؟",
-    "en": "What colour is this?",
-    "word": "أَحْمَر",
-    "opts": [
-      "أَحْمَر",
-      "أَصْفَر",
-      "أَبْيَض"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "black",
-    "q": "مَا لَوْنُ هَذَا؟",
-    "en": "What colour is this?",
-    "word": "أَسْوَد",
-    "opts": [
-      "أَسْوَد",
-      "أَبْيَض",
-      "أَزْرَق"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "white_tri",
-    "q": "مَا هَذَا الشَّكْل؟",
-    "en": "What shape is this?",
-    "word": "مُثَلَّث أَبْيَض",
-    "opts": [
-      "مُثَلَّث أَبْيَض",
-      "مُرَبَّع أَبْيَض",
-      "دَائِرَة سَوْدَاء"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "kids15",
-    "q": "مَا الْأَعْدَادُ الَّتِي يَرْفَعُهَا الْأَوْلَاد؟",
-    "en": "Which numbers do the children hold?",
-    "word": "مِنْ وَاحِد إِلَى خَمْسَة",
-    "opts": [
-      "مِنْ وَاحِد إِلَى خَمْسَة",
-      "مِنْ سِتَّة إِلَى عَشَرَة",
-      "مِنْ ثَلَاثَة إِلَى سَبْعَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "kids610",
-    "q": "مَا الْأَعْدَادُ الَّتِي يَرْفَعُهَا الْأَوْلَاد؟",
-    "en": "Which numbers do the children hold?",
-    "word": "مِنْ سِتَّة إِلَى عَشَرَة",
-    "opts": [
-      "مِنْ سِتَّة إِلَى عَشَرَة",
-      "مِنْ وَاحِد إِلَى خَمْسَة",
-      "مِنْ أَرْبَعَة إِلَى ثَمَانِيَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "مَا الْعَدَدُ بَعْدَ أَرْبَعَة؟",
-    "en": "What number comes after four?",
-    "word": "خَمْسَة",
-    "opts": [
-      "خَمْسَة",
-      "ثَلَاثَة",
-      "سِتَّة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الثَّاءِ؟",
-    "en": "Which word starts with ث ؟",
-    "word": "ثَلَاثَة",
-    "opts": [
-      "ثَلَاثَة",
-      "سِتَّة",
-      "أَزْرَق"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ فِيهَا حَرْفُ الْهَاءِ؟",
-    "en": "Which word has ه ؟",
-    "word": "هَذِه",
-    "opts": [
-      "هَذِه",
-      "أَحْمَر",
-      "عَشَرَة"
-    ]
-  }
-];
+  var QUESTIONS = [{"type": "pic", "img": "cars1", "q": "كَمْ سَيَّارَة؟", "en": "How many cars?", "word": "وَاحِد", "opts": ["وَاحِد", "اِثْنَان", "ثَلَاثَة"]}, {"type": "pic", "img": "cars2", "q": "كَمْ سَيَّارَة؟", "en": "How many cars?", "word": "اِثْنَان", "opts": ["اِثْنَان", "ثَلَاثَة", "أَرْبَعَة"]}, {"type": "pic", "img": "cars3", "q": "كَمْ سَيَّارَة؟", "en": "How many cars?", "word": "ثَلَاثَة", "opts": ["ثَلَاثَة", "أَرْبَعَة", "خَمْسَة"]}, {"type": "pic", "img": "cars4", "q": "كَمْ سَيَّارَة؟", "en": "How many cars?", "word": "أَرْبَعَة", "opts": ["أَرْبَعَة", "خَمْسَة", "سِتَّة"]}, {"type": "pic", "img": "cars5", "q": "كَمْ سَيَّارَة؟", "en": "How many cars?", "word": "خَمْسَة", "opts": ["خَمْسَة", "أَرْبَعَة", "سِتَّة"]}, {"type": "pic", "img": "six", "q": "مَا هَذَا الْعَدَدُ؟", "en": "What number is this?", "word": "سِتَّة", "opts": ["سِتَّة", "سَبْعَة", "تِسْعَة"]}, {"type": "pic", "img": "seven", "q": "مَا هَذَا الْعَدَدُ؟", "en": "What number is this?", "word": "سَبْعَة", "opts": ["سَبْعَة", "سِتَّة", "ثَمَانِيَة"]}, {"type": "pic", "img": "eight", "q": "مَا هَذَا الْعَدَدُ؟", "en": "What number is this?", "word": "ثَمَانِيَة", "opts": ["ثَمَانِيَة", "تِسْعَة", "سَبْعَة"]}, {"type": "pic", "img": "nine", "q": "مَا هَذَا الْعَدَدُ؟", "en": "What number is this?", "word": "تِسْعَة", "opts": ["تِسْعَة", "عَشَرَة", "ثَمَانِيَة"]}, {"type": "pic", "img": "ten", "q": "مَا هَذَا الْعَدَدُ؟", "en": "What number is this?", "word": "عَشَرَة", "opts": ["عَشَرَة", "تِسْعَة", "سِتَّة"]}, {"type": "pic", "img": "blue", "q": "مَا لَوْنُ هَذَا؟", "en": "What colour is this?", "word": "أَزْرَق", "opts": ["أَزْرَق", "أَحْمَر", "أَصْفَر"]}, {"type": "pic", "img": "yellow", "q": "مَا لَوْنُ هَذَا؟", "en": "What colour is this?", "word": "أَصْفَر", "opts": ["أَصْفَر", "أَخْضَر", "أَزْرَق"]}, {"type": "pic", "img": "green", "q": "مَا لَوْنُ هَذَا؟", "en": "What colour is this?", "word": "أَخْضَر", "opts": ["أَخْضَر", "أَحْمَر", "أَسْوَد"]}, {"type": "pic", "img": "red", "q": "مَا لَوْنُ هَذَا؟", "en": "What colour is this?", "word": "أَحْمَر", "opts": ["أَحْمَر", "أَصْفَر", "أَبْيَض"]}, {"type": "pic", "img": "black", "q": "مَا لَوْنُ هَذَا؟", "en": "What colour is this?", "word": "أَسْوَد", "opts": ["أَسْوَد", "أَبْيَض", "أَزْرَق"]}, {"type": "pic", "img": "white_tri", "q": "مَا لَوْنُ الْمُثَلَّثِ؟", "en": "What colour is the triangle?", "word": "أَبْيَض", "opts": ["أَبْيَض", "أَسْوَد", "أَزْرَق"]}, {"type": "pic", "img": "kids15", "q": "مَا الْأَعْدَادُ الَّتِي يَرْفَعُهَا الْأَوْلَادُ؟", "en": "Which numbers do the children hold?", "word": "مِنْ وَاحِدٍ إِلَى خَمْسَة", "opts": ["مِنْ وَاحِدٍ إِلَى خَمْسَة", "مِنْ سِتَّةٍ إِلَى عَشَرَة", "مِنْ ثَلَاثَةٍ إِلَى سَبْعَة"]}, {"type": "pic", "img": "kids610", "q": "مَا الْأَعْدَادُ الَّتِي يَرْفَعُهَا الْأَوْلَادُ؟", "en": "Which numbers do the children hold?", "word": "مِنْ سِتَّةٍ إِلَى عَشَرَة", "opts": ["مِنْ سِتَّةٍ إِلَى عَشَرَة", "مِنْ وَاحِدٍ إِلَى خَمْسَة", "مِنْ أَرْبَعَةٍ إِلَى ثَمَانِيَة"]}, {"type": "text", "q": "مَا الْعَدَدُ بَعْدَ أَرْبَعَةٍ؟", "en": "What number comes after four?", "word": "خَمْسَة", "opts": ["خَمْسَة", "ثَلَاثَة", "سِتَّة"]}, {"type": "text", "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الثَّاءِ؟", "en": "Which word starts with ث؟", "word": "ثَلَاثَة", "opts": ["ثَلَاثَة", "سِتَّة", "أَزْرَق"]}, {"type": "text", "q": "أَيُّ كَلِمَةٍ فِيهَا حَرْفُ الْحَاءِ؟", "en": "Which word has the letter ح؟", "word": "أَحْمَر", "opts": ["أَحْمَر", "أَزْرَق", "أَصْفَر"]}];
 
   var IMG = {
     "black": "data:image/jpeg;base64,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",
@@ -642,26 +392,7 @@
     $("endStars").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
     $("endEmoji").textContent = ratio >= 0.9 ? "🏆" : ratio >= 0.6 ? "🎉" : "🌱";
     $("endTitle").textContent = ratio >= 0.9 ? "مُمْتَاز! أَنْتَ بَطَلُ الدَّرْس" : ratio >= 0.6 ? "أَحْسَنْتَ!" : "عَمَلٌ جَيِّد، حَاوِلْ مَرَّةً أُخْرَى";
-    $("endMsg").textContent = "أَجَبْتَ " + arNum(score) + " إِجَابَةً صَحِيحَةً مِنْ " + arNum(QUESTIONS.length) + ". كَلِمَاتُ الدَّرْسِ: الْأَعْدَاد، وَاحِد، اِثْنَان، ثَلَاثَة، أَرْبَعَة، خَمْسَة، سِتَّة، سَبْعَة، ثَمَانِيَة، تِسْعَة، عَشَرَة، أَزْرَق، أَصْفَر، أَخْضَر، أَحْمَر، أَبْيَض، أَسْوَد، مُثَلَّث.";
-    confetti();
-    beep("ok");
-  }
-
-  /* ================= قصاصات الاحتفال ================= */
-  var cv = $("confetti"), ctx = cv.getContext("2d"), parts = [], raf = null;
-  function sizeCanvas(){
-    cv.width = window.innerWidth * (window.devicePixelRatio || 1);
-    cv.height = window.innerHeight * (window.devicePixelRatio || 1);
-    cv.style.width = window.innerWidth + "px";
-    cv.style.height = window.innerHeight + "px";
-    ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
-  }
-  window.addEventListener("resize", sizeCanvas); sizeCanvas();
-
-  function confetti(){
-    var colors = ["#ffcf5c","#8fd3f4","#ffa8c5","#9be6b8","#c9a7ff","#ff9f6b"];
-    parts = [];
-    for(var i=0;i<110;i++){
+    $("endMsg").textContent = "أَجَبْتَ " + arNum(score) + " إِجَابَةً صَحِيحَةً مِنْ " + arNum(QUESTIONS.length) + ". كَلِمَاتُ الدَّرْسِ: كَلِمَاتُ الدَّرْسِ: الْأَعْدَاد، وَاحِد، اِثْنَان، ثَلَاثَة، أَرْبَعَة، خَمْسَة، سِتَّة، سَبْعَة، ثَمَانِيَة، تِسْعَة، عَشَرَة، أَزْرَق، أَصْفَر، أَخْضَر، أَحْمَر، أَبْيَض، أَسْوَد، مُثَلَّث.<110;i++){
       parts.push({
         x: Math.random()*window.innerWidth,
         y: -20 - Math.random()*window.innerHeight*0.4,
