@@ -495,6 +495,8 @@
       qtext.appendChild(s);
     }
     var en = document.createElement("small");
+    en.setAttribute("dir", "ltr");
+    en.style.display = "inline-block";
     en.textContent = current.en || "";
     qtext.appendChild(en);
 
