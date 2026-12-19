@@ -197,7 +197,280 @@
   "use strict";
 
   /* ================= بيانات اللعبة ================= */
-  var QUESTIONS = [{"type": "pic", "img": "plane", "q": "كَيْفَ نُسَافِرُ إِلَى مِصْرَ؟", "en": "How do we travel to Egypt?", "word": "بِالطَّائِرَةِ", "opts": ["بِالطَّائِرَةِ", "بِالْقِطَارِ", "بِالسَّيَّارَةِ"]}, {"type": "pic", "img": "river", "q": "مَاذَا نَرَى فِي مِصْرَ؟", "en": "What do we see in Egypt?", "word": "نَهْرَ النِّيلِ", "opts": ["نَهْرَ النِّيلِ", "الْبَحْرَ", "الْجَبَلَ"]}, {"type": "pic", "img": "flag", "q": "مَا هَذَا؟", "en": "What is this?", "word": "عَلَمُ مِصْر", "opts": ["عَلَمُ مِصْر", "عَلَمُ تُرْكِيَا", "عَلَمُ لِيبِيَا"]}, {"type": "pic", "img": "map", "q": "مَا هَذِهِ؟", "en": "What is this?", "word": "خَرِيطَةُ مِصْر", "opts": ["خَرِيطَةُ مِصْر", "خَرِيطَةُ الْأُرْدُن", "خَرِيطَةُ لِيبِيَا"]}, {"type": "pic", "img": "map_africa", "q": "أَيْنَ مِصْرُ فِي الْخَرِيطَةِ؟", "en": "Where is Egypt on the map?", "word": "فِي شِمَالِ أَفْرِيقِيَا", "opts": ["فِي شِمَالِ أَفْرِيقِيَا", "فِي جَنُوبِ أَفْرِيقِيَا", "فِي أُورُوبَّا"]}, {"type": "text", "q": "إِلَى أَيْنَ نُسَافِرُ فِي الْعُطْلَةِ؟", "en": "Where do we travel on holiday?", "word": "نُسَافِرُ إِلَى مِصْرَ", "opts": ["نُسَافِرُ إِلَى مِصْرَ", "نُسَافِرُ إِلَى الْأُرْدُنِّ", "نُسَافِرُ إِلَى تُرْكِيَا"]}, {"type": "text", "q": "لِمَاذَا نُسَافِرُ إِلَى مِصْرَ؟", "en": "Why do we travel to Egypt?", "word": "لِنَرَى مِصْرَ وَنَهْرَ النِّيلِ", "opts": ["لِنَرَى مِصْرَ وَنَهْرَ النِّيلِ", "لِنَلْعَبَ فِي الْحَدِيقَةِ", "لِنَدْرُسَ فِي الْمَدْرَسَةِ"]}, {"type": "text", "q": "مَاذَا تَقُولُ فَاطِمَةُ عَنِ السَّفَرِ؟", "en": "What does Fatima say about travelling?", "word": "أَنَا أُحِبُّ السَّفَرَ بِالطَّائِرَةِ", "opts": ["أَنَا أُحِبُّ السَّفَرَ بِالطَّائِرَةِ", "أَنَا لَا أُحِبُّ السَّفَرَ بِالطَّائِرَةِ", "أَنَا أُحِبُّ السَّفَرَ بِالْقِطَارِ"]}, {"type": "pic", "img": "jordan_flag", "q": "إِلَى أَيِّ بَلَدٍ نُسَافِرُ؟", "en": "Which country do we travel to?", "word": "الْأُرْدُنِّ", "opts": ["الْأُرْدُنِّ", "مِصْرَ", "لِيبِيَا"]}, {"type": "pic", "img": "saudi", "q": "مَا هَذَا الْعَلَمُ؟", "en": "Which flag is this?", "word": "السَّعُودِيَّة", "opts": ["السَّعُودِيَّة", "لِيبِيَا", "تُرْكِيَا"]}, {"type": "pic", "img": "libya", "q": "مَا هَذَا الْعَلَمُ؟", "en": "Which flag is this?", "word": "لِيبِيَا", "opts": ["لِيبِيَا", "الْبَاكِسْتَان", "مِصْر"]}, {"type": "pic", "img": "pakistan", "q": "مَا هَذَا الْعَلَمُ؟", "en": "Which flag is this?", "word": "الْبَاكِسْتَان", "opts": ["الْبَاكِسْتَان", "تُرْكِيَا", "أَفْغَانِسْتَان"]}, {"type": "pic", "img": "turkey", "q": "مَا هَذَا الْعَلَمُ؟", "en": "Which flag is this?", "word": "تُرْكِيَا", "opts": ["تُرْكِيَا", "السَّعُودِيَّة", "لِيبِيَا"]}, {"type": "pic", "img": "afghan", "q": "مَا هَذَا الْعَلَمُ؟", "en": "Which flag is this?", "word": "أَفْغَانِسْتَان", "opts": ["أَفْغَانِسْتَان", "الْبَاكِسْتَان", "الْأُرْدُن"]}, {"type": "pic", "img": "pyramids", "q": "مَاذَا نَرَى فِي مِصْرَ؟", "en": "What do we see in Egypt?", "word": "الْأَهْرَامَ", "opts": ["الْأَهْرَامَ", "الْجِبَالَ", "الْغَابَةَ"]}, {"type": "pic", "img": "camp", "q": "أَيْنَ نَنَامُ فِي الْعُطْلَةِ؟", "en": "Where do we sleep on holiday?", "word": "فِي مُخَيَّمٍ", "opts": ["فِي مُخَيَّمٍ", "فِي مَدْرَسَةٍ", "فِي مَسْجِدٍ"]}, {"type": "pic", "img": "azhar", "q": "مَا هَذَا الْمَسْجِدُ؟", "en": "Which mosque is this?", "word": "الْجَامِعُ الْأَزْهَرُ", "opts": ["الْجَامِعُ الْأَزْهَرُ", "الْمَسْجِدُ الْحَرَامُ", "الْمَسْجِدُ النَّبَوِيُّ"]}, {"type": "pic", "img": "sailboat", "q": "مَا هَذَا؟", "en": "What is this?", "word": "مَرْكَبٌ شِرَاعِيٌّ", "opts": ["مَرْكَبٌ شِرَاعِيٌّ", "سَيَّارَةٌ", "قِطَارٌ"]}, {"type": "pic", "img": "car", "q": "كَيْفَ نُسَافِرُ؟", "en": "How do we travel?", "word": "نُسَافِرُ بِالسَّيَّارَةِ", "opts": ["نُسَافِرُ بِالسَّيَّارَةِ", "نُسَافِرُ بِالْقِطَارِ", "نُسَافِرُ بِالطَّائِرَةِ"]}, {"type": "pic", "img": "bus", "q": "كَيْفَ نُسَافِرُ؟", "en": "How do we travel?", "word": "نُسَافِرُ بِالْحَافِلَةِ", "opts": ["نُسَافِرُ بِالْحَافِلَةِ", "نُسَافِرُ بِالْبَاخِرَةِ", "نُسَافِرُ بِالطَّائِرَةِ"]}, {"type": "pic", "img": "train", "q": "كَيْفَ نُسَافِرُ؟", "en": "How do we travel?", "word": "نُسَافِرُ بِالْقِطَارِ", "opts": ["نُسَافِرُ بِالْقِطَارِ", "نُسَافِرُ بِالْحَافِلَةِ", "نُسَافِرُ بِالسَّيَّارَةِ"]}, {"type": "pic", "img": "ship", "q": "كَيْفَ نُسَافِرُ فِي الْبَحْرِ؟", "en": "How do we travel at sea?", "word": "نُسَافِرُ بِالْبَاخِرَةِ", "opts": ["نُسَافِرُ بِالْبَاخِرَةِ", "نُسَافِرُ بِالْقِطَارِ", "نُسَافِرُ بِالطَّائِرَةِ"]}, {"type": "text", "q": "مَعَ مَنْ تُسَافِرُ فَاطِمَةُ؟", "en": "Who does Fatima travel with?", "word": "مَعَ أُسْرَتِهَا", "opts": ["مَعَ أُسْرَتِهَا", "مَعَ صَدِيقَتِهَا", "وَحْدَهَا"]}];
+  var QUESTIONS = [
+  {
+    "type": "pic",
+    "img": "plane",
+    "q": "كَيْفَ نُسَافِرُ إِلَى مِصْرَ؟",
+    "en": "How do we travel to Egypt?",
+    "word": "بِالطَّائِرَةِ",
+    "opts": [
+      "بِالطَّائِرَةِ",
+      "بِالْقِطَارِ",
+      "بِالسَّيَّارَةِ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "river",
+    "q": "مَاذَا نَرَى فِي مِصْرَ؟",
+    "en": "What do we see in Egypt?",
+    "word": "نَهْرَ النِّيلِ",
+    "opts": [
+      "نَهْرَ النِّيلِ",
+      "الْبَحْرَ",
+      "الْجَبَلَ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "flag",
+    "q": "مَا هَذَا؟",
+    "en": "What is this?",
+    "word": "عَلَمُ مِصْر",
+    "opts": [
+      "عَلَمُ مِصْر",
+      "عَلَمُ تُرْكِيَا",
+      "عَلَمُ لِيبِيَا"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "map",
+    "q": "مَا هَذِهِ؟",
+    "en": "What is this?",
+    "word": "خَرِيطَةُ مِصْر",
+    "opts": [
+      "خَرِيطَةُ مِصْر",
+      "خَرِيطَةُ الْأُرْدُن",
+      "خَرِيطَةُ لِيبِيَا"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "map_africa",
+    "q": "أَيْنَ مِصْرُ فِي الْخَرِيطَةِ؟",
+    "en": "Where is Egypt on the map?",
+    "word": "فِي شِمَالِ أَفْرِيقِيَا",
+    "opts": [
+      "فِي شِمَالِ أَفْرِيقِيَا",
+      "فِي جَنُوبِ أَفْرِيقِيَا",
+      "فِي أُورُوبَّا"
+    ]
+  },
+  {
+    "type": "text",
+    "q": "إِلَى أَيْنَ نُسَافِرُ فِي الْعُطْلَةِ؟",
+    "en": "Where do we travel on holiday?",
+    "word": "نُسَافِرُ إِلَى مِصْرَ",
+    "opts": [
+      "نُسَافِرُ إِلَى مِصْرَ",
+      "نُسَافِرُ إِلَى الْأُرْدُنِّ",
+      "نُسَافِرُ إِلَى تُرْكِيَا"
+    ]
+  },
+  {
+    "type": "text",
+    "q": "لِمَاذَا نُسَافِرُ إِلَى مِصْرَ؟",
+    "en": "Why do we travel to Egypt?",
+    "word": "لِنَرَى مِصْرَ وَنَهْرَ النِّيلِ",
+    "opts": [
+      "لِنَرَى مِصْرَ وَنَهْرَ النِّيلِ",
+      "لِنَلْعَبَ فِي الْحَدِيقَةِ",
+      "لِنَدْرُسَ فِي الْمَدْرَسَةِ"
+    ]
+  },
+  {
+    "type": "text",
+    "q": "مَاذَا تَقُولُ فَاطِمَةُ عَنِ السَّفَرِ؟",
+    "en": "What does Fatima say about travelling?",
+    "word": "أَنَا أُحِبُّ السَّفَرَ بِالطَّائِرَةِ",
+    "opts": [
+      "أَنَا أُحِبُّ السَّفَرَ بِالطَّائِرَةِ",
+      "أَنَا لَا أُحِبُّ السَّفَرَ بِالطَّائِرَةِ",
+      "أَنَا أُحِبُّ السَّفَرَ بِالْقِطَارِ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "jordan_flag",
+    "q": "إِلَى أَيِّ بَلَدٍ نُسَافِرُ؟",
+    "en": "Which country do we travel to?",
+    "word": "الْأُرْدُنِّ",
+    "opts": [
+      "الْأُرْدُنِّ",
+      "مِصْرَ",
+      "لِيبِيَا"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "saudi",
+    "q": "مَا هَذَا الْعَلَمُ؟",
+    "en": "Which flag is this?",
+    "word": "السَّعُودِيَّة",
+    "opts": [
+      "السَّعُودِيَّة",
+      "لِيبِيَا",
+      "تُرْكِيَا"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "libya",
+    "q": "مَا هَذَا الْعَلَمُ؟",
+    "en": "Which flag is this?",
+    "word": "لِيبِيَا",
+    "opts": [
+      "لِيبِيَا",
+      "الْبَاكِسْتَان",
+      "مِصْر"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "pakistan",
+    "q": "مَا هَذَا الْعَلَمُ؟",
+    "en": "Which flag is this?",
+    "word": "الْبَاكِسْتَان",
+    "opts": [
+      "الْبَاكِسْتَان",
+      "تُرْكِيَا",
+      "أَفْغَانِسْتَان"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "turkey",
+    "q": "مَا هَذَا الْعَلَمُ؟",
+    "en": "Which flag is this?",
+    "word": "تُرْكِيَا",
+    "opts": [
+      "تُرْكِيَا",
+      "السَّعُودِيَّة",
+      "لِيبِيَا"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "afghan",
+    "q": "مَا هَذَا الْعَلَمُ؟",
+    "en": "Which flag is this?",
+    "word": "أَفْغَانِسْتَان",
+    "opts": [
+      "أَفْغَانِسْتَان",
+      "الْبَاكِسْتَان",
+      "الْأُرْدُن"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "pyramids",
+    "q": "مَاذَا نَرَى فِي مِصْرَ؟",
+    "en": "What do we see in Egypt?",
+    "word": "الْأَهْرَامَ",
+    "opts": [
+      "الْأَهْرَامَ",
+      "الْجِبَالَ",
+      "الْغَابَةَ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "camp",
+    "q": "أَيْنَ نَنَامُ فِي الْعُطْلَةِ؟",
+    "en": "Where do we sleep on holiday?",
+    "word": "فِي مُخَيَّمٍ",
+    "opts": [
+      "فِي مُخَيَّمٍ",
+      "فِي مَدْرَسَةٍ",
+      "فِي مَسْجِدٍ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "azhar",
+    "q": "مَا هَذَا الْمَسْجِدُ؟",
+    "en": "Which mosque is this?",
+    "word": "الْجَامِعُ الْأَزْهَرُ",
+    "opts": [
+      "الْجَامِعُ الْأَزْهَرُ",
+      "الْمَسْجِدُ الْحَرَامُ",
+      "الْمَسْجِدُ النَّبَوِيُّ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "sailboat",
+    "q": "مَا هَذَا؟",
+    "en": "What is this?",
+    "word": "مَرْكَبٌ شِرَاعِيٌّ",
+    "opts": [
+      "مَرْكَبٌ شِرَاعِيٌّ",
+      "سَيَّارَةٌ",
+      "قِطَارٌ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "car",
+    "q": "كَيْفَ نُسَافِرُ؟",
+    "en": "How do we travel?",
+    "word": "نُسَافِرُ بِالسَّيَّارَةِ",
+    "opts": [
+      "نُسَافِرُ بِالسَّيَّارَةِ",
+      "نُسَافِرُ بِالْقِطَارِ",
+      "نُسَافِرُ بِالطَّائِرَةِ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "bus",
+    "q": "كَيْفَ نُسَافِرُ؟",
+    "en": "How do we travel?",
+    "word": "نُسَافِرُ بِالْحَافِلَةِ",
+    "opts": [
+      "نُسَافِرُ بِالْحَافِلَةِ",
+      "نُسَافِرُ بِالْبَاخِرَةِ",
+      "نُسَافِرُ بِالطَّائِرَةِ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "train",
+    "q": "كَيْفَ نُسَافِرُ؟",
+    "en": "How do we travel?",
+    "word": "نُسَافِرُ بِالْقِطَارِ",
+    "opts": [
+      "نُسَافِرُ بِالْقِطَارِ",
+      "نُسَافِرُ بِالْحَافِلَةِ",
+      "نُسَافِرُ بِالسَّيَّارَةِ"
+    ]
+  },
+  {
+    "type": "pic",
+    "img": "ship",
+    "q": "كَيْفَ نُسَافِرُ فِي الْبَحْرِ؟",
+    "en": "How do we travel at sea?",
+    "word": "نُسَافِرُ بِالْبَاخِرَةِ",
+    "opts": [
+      "نُسَافِرُ بِالْبَاخِرَةِ",
+      "نُسَافِرُ بِالْقِطَارِ",
+      "نُسَافِرُ بِالطَّائِرَةِ"
+    ]
+  },
+  {
+    "type": "text",
+    "q": "مَعَ مَنْ تُسَافِرُ فَاطِمَةُ؟",
+    "en": "Who does Fatima travel with?",
+    "word": "مَعَ أُسْرَتِهَا",
+    "opts": [
+      "مَعَ أُسْرَتِهَا",
+      "مَعَ صَدِيقَتِهَا",
+      "وَحْدَهَا"
+    ]
+  }
+];
 
   var IMG = {
     "afghan": "data:image/jpeg;base64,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",
@@ -395,7 +668,26 @@
     $("endStars").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
     $("endEmoji").textContent = ratio >= 0.9 ? "🏆" : ratio >= 0.6 ? "🎉" : "🌱";
     $("endTitle").textContent = ratio >= 0.9 ? "مُمْتَاز! أَنْتَ بَطَلُ الدَّرْس" : ratio >= 0.6 ? "أَحْسَنْتَ!" : "عَمَلٌ جَيِّد، حَاوِلْ مَرَّةً أُخْرَى";
-    $("endMsg").textContent = "أَجَبْتَ " + arNum(score) + " إِجَابَةً صَحِيحَةً مِنْ " + arNum(QUESTIONS.length) + ". كَلِمَاتُ الدَّرْسِ: كَلِمَاتُ الدَّرْسِ: الْعُطْلَة، نُسَافِرُ بِالطَّائِرَة، نَهْر النِّيل، عَلَمُ مِصْر، خَرِيطَةُ مِصْر، الْأُرْدُن، السَّعُودِيَّة، لِيبِيَا، الْبَاكِسْتَان، تُرْكِيَا، أَفْغَانِسْتَان، الْأَهْرَام، مُخَيَّم، الْجَامِع الْأَزْهَر، مَرْكَب شِرَاعِيّ، نُسَافِرُ بِالسَّيَّارَة، نُسَافِرُ بِالْحَافِلَة، نُسَافِرُ بِالْقِطَار، نُسَافِرُ بِالْبَاخِرَة<110;i++){
+    $("endMsg").textContent = "أَجَبْتَ " + arNum(score) + " إِجَابَةً صَحِيحَةً مِنْ " + arNum(QUESTIONS.length) + ". كَلِمَاتُ الدَّرْسِ: الْعُطْلَة، نُسَافِرُ بِالطَّائِرَة، نَهْر النِّيل، عَلَمُ مِصْر، خَرِيطَةُ مِصْر، الْأُرْدُن، السَّعُودِيَّة، لِيبِيَا، الْبَاكِسْتَان، تُرْكِيَا، أَفْغَانِسْتَان، الْأَهْرَام، مُخَيَّم، الْجَامِع الْأَزْهَر، مَرْكَب شِرَاعِيّ، نُسَافِرُ بِالسَّيَّارَة، نُسَافِرُ بِالْحَافِلَة، نُسَافِرُ بِالْقِطَار، نُسَافِرُ بِالْبَاخِرَة";
+    confetti();
+    beep("ok");
+  }
+
+  /* ================= قصاصات الاحتفال ================= */
+  var cv = $("confetti"), ctx = cv.getContext("2d"), parts = [], raf = null;
+  function sizeCanvas(){
+    cv.width = window.innerWidth * (window.devicePixelRatio || 1);
+    cv.height = window.innerHeight * (window.devicePixelRatio || 1);
+    cv.style.width = window.innerWidth + "px";
+    cv.style.height = window.innerHeight + "px";
+    ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+  }
+  window.addEventListener("resize", sizeCanvas); sizeCanvas();
+
+  function confetti(){
+    var colors = ["#ffcf5c","#8fd3f4","#ffa8c5","#9be6b8","#c9a7ff","#ff9f6b"];
+    parts = [];
+    for(var i=0;i<110;i++){
       parts.push({
         x: Math.random()*window.innerWidth,
         y: -20 - Math.random()*window.innerHeight*0.4,
