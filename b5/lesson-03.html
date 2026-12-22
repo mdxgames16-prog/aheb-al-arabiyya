@@ -82,10 +82,6 @@
   }
   .q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
   .q-count{font-size:13px;font-weight:800;color:var(--ink-soft);background:#f4eeff;border-radius:999px;padding:6px 12px}
-  .speak{
-    border:none;background:#eaf6ff;border-radius:999px;width:44px;height:44px;font-size:20px;
-    cursor:pointer;box-shadow:0 4px 10px rgba(66,42,120,.12)
-  }
   .q-text{
     font-size:clamp(22px,6.4vw,30px);font-weight:800;line-height:1.7;text-align:center;margin:6px 0 14px;
   }
@@ -165,7 +161,6 @@
     <div class="q-card">
       <div class="q-head">
         <div class="q-count" id="qcount">١ / ١٥</div>
-        <button class="speak" id="speakBtn" title="اسمع السؤال">🔊</button>
       </div>
       <div class="q-text" id="qtext"></div>
       <div class="pic-holder hidden" id="picHolder"><img class="pic" id="pic" alt=""></div>
@@ -539,46 +534,6 @@
   }
   function $(id){ return document.getElementById(id); }
 
-  /* ================= صوت ================= */
-  var audioCtx = null;
-  function beep(kind){
-    try{
-      if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
-      var seq = kind === "ok" ? [[660,0],[880,.09],[1180,.18]] : [[300,0],[220,.12]];
-      seq.forEach(function(p){
-        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = kind === "ok" ? "triangle" : "sine";
-        o.frequency.value = p[0];
-        var t0 = audioCtx.currentTime + p[1];
-        g.gain.setValueAtTime(0.0001,t0);
-        g.gain.exponentialRampToValueAtTime(0.18,t0+0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(t0); o.stop(t0+0.25);
-      });
-    }catch(e){}
-  }
-
-  var arVoice = null;
-  function pickVoice(){
-    if(!window.speechSynthesis) return null;
-    var vs = window.speechSynthesis.getVoices() || [];
-    for(var i=0;i<vs.length;i++){ if((vs[i].lang||"").toLowerCase().indexOf("ar")===0){ arVoice = vs[i]; return arVoice; } }
-    return null;
-  }
-  if(window.speechSynthesis){ pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
-  function speak(text){
-    if(!window.speechSynthesis) return;
-    if(!arVoice) pickVoice();
-    if(!arVoice) return;
-    try{
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.voice = arVoice; u.lang = arVoice.lang; u.rate = 0.85;
-      window.speechSynthesis.speak(u);
-    }catch(e){}
-  }
-
   /* ================= حالة اللعبة ================= */
   var idx = 0, score = 0, locked = false, current = null;
 
@@ -636,12 +591,6 @@
       box.appendChild(b);
     });
 
-    var sp = $("speakBtn");
-    if(window.speechSynthesis && (arVoice || (window.speechSynthesis.getVoices()||[]).length)){
-      sp.classList.remove("hidden");
-    }else{
-      sp.classList.add("hidden");
-    }
     buildProgress();
   }
 
@@ -666,19 +615,15 @@
       score++;
       btn.classList.add("right");
       starFly(btn);
-      beep("ok");
       $("feedback").textContent = PRAISE[Math.floor(Math.random()*PRAISE.length)];
       $("feedback").className = "feedback ok";
-      setTimeout(function(){ speak(current.word); }, 220);
     }else{
       btn.classList.add("wrong");
-      beep("no");
       $("feedback").textContent = TRY[Math.floor(Math.random()*TRY.length)];
       $("feedback").className = "feedback no";
       buttons.forEach(function(b){
         if(b.textContent === current.word){ b.classList.add("right"); }
       });
-      setTimeout(function(){ speak(current.word); }, 300);
     }
     buttons.forEach(function(b){ b.disabled = true; });
 
@@ -700,7 +645,6 @@
     $("endTitle").textContent = ratio >= 0.9 ? "مُمْتَاز! أَنْتَ بَطَلُ الدَّرْس" : ratio >= 0.6 ? "أَحْسَنْتَ!" : "عَمَلٌ جَيِّد، حَاوِلْ مَرَّةً أُخْرَى";
     $("endMsg").textContent = "أَجَبْتَ " + arNum(score) + " إِجَابَةً صَحِيحَةً مِنْ " + arNum(QUESTIONS.length) + ". كَلِمَاتُ الدَّرْسِ: هَدِيَّة، الْحَقِيبَة، نُقُود، الْمُتَسَوِّل، الْفَقِير، الشَّيْخُ الْكَبِير، الْمُعَوَّق، الْجَرِيح، الْحَيَوَان، الْمُسِنّ، الْحَزِين، مُسَاعَدَة، مُوَاسَاة، تَعَاوَنَ، عَاوَنَ، النَّمْلَة، الْحَمَامَة، بِرَكَةُ الْمَاء، الْقَشّ، صَيَّاد، بُنْدُقِيَّة، الْمَخْبَز، الْخَبَّاز، الْحَطَّاب، الْفُرْن، الْمَوْقِد";
     confetti();
-    beep("ok");
   }
 
   /* ================= قصاصات الاحتفال ================= */
@@ -770,11 +714,6 @@
     }
   })();
 
-  $("speakBtn").addEventListener("click", function(){
-    if(!current) return;
-    var text = current.q + (current.sub ? " " + current.sub : "");
-    speak(text);
-  });
 })();
 </script>
 </body>
