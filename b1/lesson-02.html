@@ -88,10 +88,10 @@
   .q-text small{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.2px}
   .pic-holder{display:flex;justify-content:center;margin:0 0 16px}
   .pic{
-    width:min(210px,52vw);border-radius:18px;background:#fff;padding:8px;
+    width:min(300px,76vw);border-radius:18px;background:#fff;padding:8px;
     box-shadow:0 8px 18px rgba(66,42,120,.14);border:3px solid #ffe3a8;display:block
   }
-  .pic.big{width:min(260px,64vw)}
+  .pic.big{width:min(340px,86vw)}
   .answers{display:grid;gap:11px}
   .ans{
     font-family:inherit;font-size:clamp(20px,5.6vw,26px);font-weight:800;color:var(--ink);
@@ -193,196 +193,196 @@
 
   /* ================= بيانات اللعبة ================= */
   var QUESTIONS = [
-  {
-    "type": "pic",
-    "img": "usrati",
-    "q": "أَكْمِلِ الْجُمْلَةَ: هَذِهِ …",
-    "en": "Complete: this is my family",
-    "word": "أُسْرَتِي",
-    "opts": [
-      "أُسْرَتِي",
-      "أُمِّي",
-      "أُخْتِي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "abi",
-    "q": "مَنْ هَذَا؟",
-    "en": "Who is this?",
-    "word": "أَبِي",
-    "opts": [
-      "أَبِي",
-      "أَخِي",
-      "جَدِّي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "ummi",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this?",
-    "word": "أُمِّي",
-    "opts": [
-      "أُمِّي",
-      "أُخْتِي",
-      "جَدَّتِي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "akhi",
-    "q": "مَنْ هَذَا؟",
-    "en": "Who is this?",
-    "word": "أَخِي",
-    "opts": [
-      "أَخِي",
-      "أَبِي",
-      "جَدِّي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "ukhti",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this?",
-    "word": "أُخْتِي",
-    "opts": [
-      "أُخْتِي",
-      "أُمِّي",
-      "جَدَّتِي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "jaddi",
-    "q": "مَنْ هَذَا؟",
-    "en": "Who is this?",
-    "word": "جَدِّي",
-    "opts": [
-      "جَدِّي",
-      "أَبِي",
-      "أَخِي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "jaddati",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this?",
-    "word": "جَدَّتِي",
-    "opts": [
-      "جَدَّتِي",
-      "أُمِّي",
-      "أُخْتِي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "bayt",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "بَيْت",
-    "opts": [
-      "بَيْت",
-      "سَرِير",
-      "كُرْسِيّ"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "sarir",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "سَرِير",
-    "opts": [
-      "سَرِير",
-      "بَيْت",
-      "سِتَار"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "kursi",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "كُرْسِيّ",
-    "opts": [
-      "كُرْسِيّ",
-      "بَيْت",
-      "سَرِير"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "sura",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "صُورَة",
-    "opts": [
-      "صُورَة",
-      "سِتَار",
-      "بَيْت"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "sitar",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "سِتَار",
-    "opts": [
-      "سِتَار",
-      "سَرِير",
-      "صُورَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "bint",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this?",
-    "word": "بِنْت",
-    "opts": [
-      "بِنْت",
-      "امْرَأَة",
-      "أُخْتِي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "walad",
-    "q": "مَنْ هَذَا؟",
-    "en": "Who is this?",
-    "word": "وَلَد",
-    "opts": [
-      "وَلَد",
-      "رَجُل",
-      "أَخِي"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الدَّالِ؟",
-    "en": "Which word starts with د؟",
-    "word": "دَخَلَتْ",
-    "opts": [
-      "دَخَلَتْ",
-      "بِنْت",
-      "وَلَد"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ السِّينِ؟",
-    "en": "Which word starts with س؟",
-    "word": "سَرِير",
-    "opts": [
-      "سَرِير",
-      "صُورَة",
-      "بَيْت"
-    ]
-  }
+ {
+  "type": "pic",
+  "img": "usrati",
+  "q": "أَكْمِلِ الْجُمْلَةَ: هَذِهِ …",
+  "en": "Complete: this is my family",
+  "word": "أُسْرَتِي",
+  "opts": [
+   "أُسْرَتِي",
+   "أُمِّي",
+   "أُخْتِي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "abi",
+  "q": "مَنْ هَذَا؟",
+  "en": "Who is this?",
+  "word": "أَبِي",
+  "opts": [
+   "أَبِي",
+   "أَخِي",
+   "جَدِّي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "ummi",
+  "q": "مَنْ هَذِهِ؟",
+  "en": "Who is this?",
+  "word": "أُمِّي",
+  "opts": [
+   "أُمِّي",
+   "أُخْتِي",
+   "جَدَّتِي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "akhi",
+  "q": "مَنْ هَذَا؟",
+  "en": "Who is this?",
+  "word": "أَخِي",
+  "opts": [
+   "أَخِي",
+   "أَبِي",
+   "جَدِّي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "ukhti",
+  "q": "مَنْ هَذِهِ؟",
+  "en": "Who is this?",
+  "word": "أُخْتِي",
+  "opts": [
+   "أُخْتِي",
+   "أُمِّي",
+   "جَدَّتِي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "jaddi",
+  "q": "مَنْ هَذَا؟",
+  "en": "Who is this?",
+  "word": "جَدِّي",
+  "opts": [
+   "جَدِّي",
+   "أَبِي",
+   "أَخِي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "jaddati",
+  "q": "مَنْ هَذِهِ؟",
+  "en": "Who is this?",
+  "word": "جَدَّتِي",
+  "opts": [
+   "جَدَّتِي",
+   "أُمِّي",
+   "أُخْتِي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "bayt",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "بَيْت",
+  "opts": [
+   "بَيْت",
+   "سَرِير",
+   "كُرْسِيّ"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "sarir",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "سَرِير",
+  "opts": [
+   "سَرِير",
+   "بَيْت",
+   "سِتَار"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "kursi",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "كُرْسِيّ",
+  "opts": [
+   "كُرْسِيّ",
+   "بَيْت",
+   "سَرِير"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "sura",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "صُورَة",
+  "opts": [
+   "صُورَة",
+   "سِتَار",
+   "بَيْت"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "sitar",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "سِتَار",
+  "opts": [
+   "سِتَار",
+   "سَرِير",
+   "صُورَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "bint",
+  "q": "مَنْ هَذِهِ؟",
+  "en": "Who is this?",
+  "word": "بِنْت",
+  "opts": [
+   "بِنْت",
+   "وَلَد",
+   "كُرْسِيّ"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "walad",
+  "q": "مَنْ هَذَا؟",
+  "en": "Who is this?",
+  "word": "وَلَد",
+  "opts": [
+   "وَلَد",
+   "بِنْت",
+   "كُرْسِيّ"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الدَّالِ؟",
+  "en": "Which word starts with د؟",
+  "word": "دَخَلَتْ",
+  "opts": [
+   "دَخَلَتْ",
+   "بِنْت",
+   "وَلَد"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ السِّينِ؟",
+  "en": "Which word starts with س؟",
+  "word": "سَرِير",
+  "opts": [
+   "سَرِير",
+   "صُورَة",
+   "بَيْت"
+  ]
+ }
 ];
 
   var IMG = {
