@@ -88,10 +88,10 @@
   .q-text small{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.2px}
   .pic-holder{display:flex;justify-content:center;margin:0 0 16px}
   .pic{
-    width:min(210px,52vw);border-radius:18px;background:#fff;padding:8px;
+    width:min(300px,76vw);border-radius:18px;background:#fff;padding:8px;
     box-shadow:0 8px 18px rgba(66,42,120,.14);border:3px solid #ffe3a8;display:block
   }
-  .pic.big{width:min(260px,64vw)}
+  .pic.big{width:min(340px,86vw)}
   .answers{display:grid;gap:11px}
   .ans{
     font-family:inherit;font-size:clamp(20px,5.6vw,26px);font-weight:800;color:var(--ink);
@@ -193,249 +193,249 @@
 
   /* ================= بيانات اللعبة ================= */
   var QUESTIONS = [
-  {
-    "type": "pic",
-    "img": "grandpa",
-    "q": "مَنْ هَذَا؟",
-    "en": "Who is this?",
-    "word": "جَدّ",
-    "opts": [
-      "جَدّ",
-      "خَال",
-      "عَمّ"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "grandma",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this?",
-    "word": "جَدَّة",
-    "opts": [
-      "جَدَّة",
-      "خَالَة",
-      "عَمَّة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "uncle_p",
-    "q": "مَنْ هَذَا؟",
-    "en": "Who is this? (father's brother)",
-    "word": "عَمّ",
-    "opts": [
-      "عَمّ",
-      "خَال",
-      "جَدّ"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "aunt_p",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this? (father's sister)",
-    "word": "عَمَّة",
-    "opts": [
-      "عَمَّة",
-      "خَالَة",
-      "جَدَّة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "uncle_m",
-    "q": "مَنْ هَذَا؟",
-    "en": "Who is this? (mother's brother)",
-    "word": "خَال",
-    "opts": [
-      "خَال",
-      "عَمّ",
-      "أَخ"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "aunt_m",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this? (mother's sister)",
-    "word": "خَالَة",
-    "opts": [
-      "خَالَة",
-      "عَمَّة",
-      "أُخْت"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "cousin_m",
-    "q": "مَنْ هَذَا؟",
-    "en": "Who is this?",
-    "word": "إِبْنُ عَمِّي",
-    "opts": [
-      "إِبْنُ عَمِّي",
-      "إِبْنَةُ عَمَّتِي",
-      "أَخِي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "cousin_f",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this?",
-    "word": "إِبْنَةُ عَمَّتِي",
-    "opts": [
-      "إِبْنَةُ عَمَّتِي",
-      "إِبْنُ عَمِّي",
-      "أُخْتِي"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "carpenter",
-    "q": "مَاذَا يَعْمَلُ الرَّجُلُ؟",
-    "en": "What does the man do?",
-    "word": "نَجَّار",
-    "opts": [
-      "نَجَّار",
-      "مُهَنْدِس",
-      "طَيَّار"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "engineer",
-    "q": "مَاذَا يَعْمَلُ الرَّجُلُ؟",
-    "en": "What does the man do?",
-    "word": "مُهَنْدِس",
-    "opts": [
-      "مُهَنْدِس",
-      "نَجَّار",
-      "بَائِع"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "pilot",
-    "q": "مَاذَا يَعْمَلُ الرَّجُلُ؟",
-    "en": "What does the man do?",
-    "word": "طَيَّار",
-    "opts": [
-      "طَيَّار",
-      "بَائِع",
-      "نَجَّار"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "seller",
-    "q": "مَاذَا يَعْمَلُ الرَّجُلُ؟",
-    "en": "What does the man do?",
-    "word": "بَائِع",
-    "opts": [
-      "بَائِع",
-      "طَيَّار",
-      "مُهَنْدِس"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَبُو زَيْنَب ...",
-    "en": "Zaynab's father is an engineer",
-    "word": "مُهَنْدِس",
-    "opts": [
-      "مُهَنْدِس",
-      "طَبِيب",
-      "نَجَّار"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أُمُّ زَيْنَب ...",
-    "en": "Zaynab's mother is a doctor",
-    "word": "طَبِيبَة",
-    "opts": [
-      "طَبِيبَة",
-      "مُعَلِّمَة",
-      "تِلْمِيذَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "مَنْ هَذِهِ؟",
-    "en": "Who is this? (a whole family)",
-    "word": "هَذِهِ أُسْرَتِي",
-    "opts": [
-      "هَذِهِ أُسْرَتِي",
-      "هَذَا أَبِي",
-      "هَذِهِ أُخْتِي"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَخُو زَيْنَب ...",
-    "en": "Zaynab's brother is a pupil",
-    "word": "تِلْمِيذ",
-    "opts": [
-      "تِلْمِيذ",
-      "تِلْمِيذَة",
-      "مُعَلِّم"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أُخْتُ زَيْنَب ...",
-    "en": "Zaynab's sister is a pupil",
-    "word": "تِلْمِيذَة",
-    "opts": [
-      "تِلْمِيذَة",
-      "تِلْمِيذ",
-      "طَبِيبَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أُمِّي سُعَاد ...",
-    "en": "My mother Souad is a teacher",
-    "word": "مُعَلِّمَة",
-    "opts": [
-      "مُعَلِّمَة",
-      "طَبِيبَة",
-      "مُهَنْدِسَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَنَا أُحِبُّ أُمِّي وَأَبِي، وَأُحِبُّ ...",
-    "en": "I love my mother and father, and I love ...",
-    "word": "أُخْتِي وَأَخِي",
-    "opts": [
-      "أُخْتِي وَأَخِي",
-      "أُسْرَتِي",
-      "جَدِّي"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ السِّينِ؟",
-    "en": "Which word starts with seen?",
-    "word": "سَلِيم",
-    "opts": [
-      "سَلِيم",
-      "زَيْنَب",
-      "نِزَار"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الزَّايِ؟",
-    "en": "Which word starts with zay?",
-    "word": "زَيْنَب",
-    "opts": [
-      "زَيْنَب",
-      "سَعِيدَة",
-      "مُهَنْدِس"
-    ]
-  }
+ {
+  "type": "pic",
+  "img": "grandpa",
+  "q": "مَنْ هَذَا؟",
+  "en": "Who is this?",
+  "word": "جَدّ",
+  "opts": [
+   "جَدّ",
+   "خَال",
+   "عَمّ"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "grandma",
+  "q": "مَنْ هَذِهِ؟",
+  "en": "Who is this?",
+  "word": "جَدَّة",
+  "opts": [
+   "جَدَّة",
+   "خَالَة",
+   "عَمَّة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "uncle_p",
+  "q": "مَنْ هَذَا؟",
+  "en": "Who is this? (father's brother)",
+  "word": "عَمّ",
+  "opts": [
+   "عَمّ",
+   "خَال",
+   "جَدّ"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "aunt_p",
+  "q": "مَنْ هَذِهِ؟",
+  "en": "Who is this? (father's sister)",
+  "word": "عَمَّة",
+  "opts": [
+   "عَمَّة",
+   "خَالَة",
+   "جَدَّة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "uncle_m",
+  "q": "مَنْ هَذَا؟",
+  "en": "Who is this? (mother's brother)",
+  "word": "خَال",
+  "opts": [
+   "خَال",
+   "عَمّ",
+   "أَخ"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "aunt_m",
+  "q": "مَنْ هَذِهِ؟",
+  "en": "Who is this? (mother's sister)",
+  "word": "خَالَة",
+  "opts": [
+   "خَالَة",
+   "عَمَّة",
+   "أُخْت"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "cousin_m",
+  "q": "مَنْ هَذَا؟",
+  "en": "Who is this?",
+  "word": "إِبْنُ عَمِّي",
+  "opts": [
+   "إِبْنُ عَمِّي",
+   "إِبْنَةُ عَمَّتِي",
+   "أَخِي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "cousin_f",
+  "q": "مَنْ هَذِهِ؟",
+  "en": "Who is this?",
+  "word": "إِبْنَةُ عَمَّتِي",
+  "opts": [
+   "إِبْنَةُ عَمَّتِي",
+   "إِبْنُ عَمِّي",
+   "أُخْتِي"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "carpenter",
+  "q": "مَاذَا يَعْمَلُ الرَّجُلُ؟",
+  "en": "What does the man do?",
+  "word": "نَجَّار",
+  "opts": [
+   "نَجَّار",
+   "مُهَنْدِس",
+   "طَيَّار"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "engineer",
+  "q": "مَاذَا يَعْمَلُ الرَّجُلُ؟",
+  "en": "What does the man do?",
+  "word": "مُهَنْدِس",
+  "opts": [
+   "مُهَنْدِس",
+   "نَجَّار",
+   "بَائِع"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "pilot",
+  "q": "مَاذَا يَعْمَلُ الرَّجُلُ؟",
+  "en": "What does the man do?",
+  "word": "طَيَّار",
+  "opts": [
+   "طَيَّار",
+   "بَائِع",
+   "نَجَّار"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "seller",
+  "q": "مَاذَا يَعْمَلُ الرَّجُلُ؟",
+  "en": "What does the man do?",
+  "word": "بَائِع",
+  "opts": [
+   "بَائِع",
+   "طَيَّار",
+   "مُهَنْدِس"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَبُو زَيْنَب ...",
+  "en": "Zaynab's father is an engineer",
+  "word": "مُهَنْدِس",
+  "opts": [
+   "مُهَنْدِس",
+   "مُهَنْدِسَة",
+   "طَبِيبَة"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أُمُّ زَيْنَب ...",
+  "en": "Zaynab's mother is a doctor",
+  "word": "طَبِيبَة",
+  "opts": [
+   "طَبِيبَة",
+   "طَبِيب",
+   "تِلْمِيذ"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَكْمِلْ: ...... أُسْرَتِي",
+  "en": "Who is this? (a whole family)",
+  "word": "هَذِهِ",
+  "opts": [
+   "هَذِهِ",
+   "هَذَا",
+   "هَؤُلَاءِ"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَخُو زَيْنَب ...",
+  "en": "Zaynab's brother is a pupil",
+  "word": "تِلْمِيذ",
+  "opts": [
+   "تِلْمِيذ",
+   "تِلْمِيذَة",
+   "مُعَلِّمَة"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أُخْتُ زَيْنَب ...",
+  "en": "Zaynab's sister is a pupil",
+  "word": "تِلْمِيذَة",
+  "opts": [
+   "تِلْمِيذَة",
+   "تِلْمِيذ",
+   "طَبِيب"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أُمِّي سُعَاد ...",
+  "en": "My mother Souad is a teacher",
+  "word": "مُعَلِّمَة",
+  "opts": [
+   "مُعَلِّمَة",
+   "مُعَلِّم",
+   "طَبِيب"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أُحِبُّ أُمِّي وَأَبِي وَأُخْتِي وَأَخِي. أَنَا أُحِبُّ ...",
+  "en": "I love my mother and father, and I love ...",
+  "word": "أُخْتِي وَأَخِي",
+  "opts": [
+   "أُسْرَتِي",
+   "غُرْفَتِي",
+   "حَقِيبَتِي"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ السِّينِ؟",
+  "en": "Which word starts with seen?",
+  "word": "سَلِيم",
+  "opts": [
+   "سَلِيم",
+   "زَيْنَب",
+   "نِزَار"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الزَّايِ؟",
+  "en": "Which word starts with zay?",
+  "word": "زَيْنَب",
+  "opts": [
+   "زَيْنَب",
+   "سَعِيدَة",
+   "مُهَنْدِس"
+  ]
+ }
 ];
 
   var IMG = {
