@@ -88,10 +88,10 @@
   .q-text small{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.2px}
   .pic-holder{display:flex;justify-content:center;margin:0 0 16px}
   .pic{
-    width:min(210px,52vw);border-radius:18px;background:#fff;padding:8px;
+    width:min(300px,76vw);border-radius:18px;background:#fff;padding:8px;
     box-shadow:0 8px 18px rgba(66,42,120,.14);border:3px solid #ffe3a8;display:block
   }
-  .pic.big{width:min(260px,64vw)}
+  .pic.big{width:min(340px,86vw)}
   .answers{display:grid;gap:11px}
   .ans{
     font-family:inherit;font-size:clamp(20px,5.6vw,26px);font-weight:800;color:var(--ink);
@@ -193,255 +193,255 @@
 
   /* ================= بيانات اللعبة ================= */
   var QUESTIONS = [
-  {
-    "type": "pic",
-    "img": "qitt",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "قِطّ",
-    "opts": [
-      "قِطّ",
-      "بَطَّة",
-      "كَلْب"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "batta",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "بَطَّة",
-    "opts": [
-      "بَطَّة",
-      "حَمَامَة",
-      "إِوَزّ"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "usfur",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "عُصْفُور",
-    "opts": [
-      "عُصْفُور",
-      "طَاوُوس",
-      "حَمَامَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "sulahfaa",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "سُلَحْفَاة",
-    "opts": [
-      "سُلَحْفَاة",
-      "حَلَزُون",
-      "بَطَّة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "qird",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "قِرْد",
-    "opts": [
-      "قِرْد",
-      "قِطّ",
-      "كَلْب"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "farasha2",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "فَرَاشَة",
-    "opts": [
-      "فَرَاشَة",
-      "حَمَامَة",
-      "بَطَّة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "watwat",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "وَطْوَاط",
-    "opts": [
-      "وَطْوَاط",
-      "عُصْفُور",
-      "قِرْد"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "tawus",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "طَاوُوس",
-    "opts": [
-      "طَاوُوس",
-      "حَمَامَة",
-      "إِوَزّ"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "kalb",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "كَلْب",
-    "opts": [
-      "كَلْب",
-      "قِطّ",
-      "غَزَال"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "hamama",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "حَمَامَة",
-    "opts": [
-      "حَمَامَة",
-      "بَطَّة",
-      "فَرَاشَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "timsah",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "تِمْسَاح",
-    "opts": [
-      "تِمْسَاح",
-      "ثُعْبَان",
-      "حَلَزُون"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "arnab",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "أَرْنَب",
-    "opts": [
-      "أَرْنَب",
-      "قِطّ",
-      "غَزَال"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "thu3ban",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "ثُعْبَان",
-    "opts": [
-      "ثُعْبَان",
-      "حَلَزُون",
-      "تِمْسَاح"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "iwazz",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "إِوَزّ",
-    "opts": [
-      "إِوَزّ",
-      "بَطَّة",
-      "حَمَامَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "halazun",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "حَلَزُون",
-    "opts": [
-      "حَلَزُون",
-      "سُلَحْفَاة",
-      "ثُعْبَان"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "ma3iz",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "مَاعِز",
-    "opts": [
-      "مَاعِز",
-      "غَزَال",
-      "كَلْب"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "ghazal",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "غَزَال",
-    "opts": [
-      "غَزَال",
-      "مَاعِز",
-      "زَرَافَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "zarafa",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "زَرَافَة",
-    "opts": [
-      "زَرَافَة",
-      "غَزَال",
-      "مَاعِز"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ حَيَوَانٍ طَوِيل؟",
-    "en": "Which animal is long?",
-    "word": "ثُعْبَان",
-    "opts": [
-      "ثُعْبَان",
-      "أَرْنَب",
-      "قِطّ"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ حَيَوَانٍ قَصِير؟",
-    "en": "Which animal is short?",
-    "word": "أَرْنَب",
-    "opts": [
-      "أَرْنَب",
-      "تِمْسَاح",
-      "زَرَافَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الزَّايِ؟",
-    "en": "Which word starts with ز؟",
-    "word": "زَرَافَة",
-    "opts": [
-      "زَرَافَة",
-      "غَزَال",
-      "إِوَزّ"
-    ]
-  }
+ {
+  "type": "pic",
+  "img": "qitt",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "قِطّ",
+  "opts": [
+   "قِطّ",
+   "بَطَّة",
+   "كَلْب"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "batta",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "بَطَّة",
+  "opts": [
+   "بَطَّة",
+   "حَمَامَة",
+   "إِوَزّ"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "usfur",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "عُصْفُور",
+  "opts": [
+   "عُصْفُور",
+   "طَاوُوس",
+   "حَمَامَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "sulahfaa",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "سُلَحْفَاة",
+  "opts": [
+   "سُلَحْفَاة",
+   "حَلَزُون",
+   "بَطَّة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "qird",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "قِرْد",
+  "opts": [
+   "قِرْد",
+   "قِطّ",
+   "كَلْب"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "farasha2",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "فَرَاشَة",
+  "opts": [
+   "فَرَاشَة",
+   "حَمَامَة",
+   "بَطَّة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "watwat",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "وَطْوَاط",
+  "opts": [
+   "وَطْوَاط",
+   "عُصْفُور",
+   "قِرْد"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "tawus",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "طَاوُوس",
+  "opts": [
+   "طَاوُوس",
+   "حَمَامَة",
+   "إِوَزّ"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "kalb",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "كَلْب",
+  "opts": [
+   "كَلْب",
+   "قِطّ",
+   "غَزَال"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "hamama",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "حَمَامَة",
+  "opts": [
+   "حَمَامَة",
+   "بَطَّة",
+   "فَرَاشَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "timsah",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "تِمْسَاح",
+  "opts": [
+   "تِمْسَاح",
+   "ثُعْبَان",
+   "حَلَزُون"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "arnab",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "أَرْنَب",
+  "opts": [
+   "أَرْنَب",
+   "قِطّ",
+   "غَزَال"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "thu3ban",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "ثُعْبَان",
+  "opts": [
+   "ثُعْبَان",
+   "حَلَزُون",
+   "تِمْسَاح"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "iwazz",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "إِوَزّ",
+  "opts": [
+   "إِوَزّ",
+   "بَطَّة",
+   "حَمَامَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "halazun",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "حَلَزُون",
+  "opts": [
+   "حَلَزُون",
+   "سُلَحْفَاة",
+   "ثُعْبَان"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "ma3iz",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "مَاعِز",
+  "opts": [
+   "مَاعِز",
+   "غَزَال",
+   "كَلْب"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "ghazal",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "غَزَال",
+  "opts": [
+   "غَزَال",
+   "مَاعِز",
+   "زَرَافَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "zarafa",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "زَرَافَة",
+  "opts": [
+   "زَرَافَة",
+   "غَزَال",
+   "مَاعِز"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ حَيَوَانٍ طَوِيل؟",
+  "en": "Which animal is long?",
+  "word": "ثُعْبَان",
+  "opts": [
+   "ثُعْبَان",
+   "أَرْنَب",
+   "قِطّ"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ حَيَوَانٍ قَصِير؟",
+  "en": "Which animal is short?",
+  "word": "أَرْنَب",
+  "opts": [
+   "أَرْنَب",
+   "تِمْسَاح",
+   "زَرَافَة"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الزَّايِ؟",
+  "en": "Which word starts with ز؟",
+  "word": "زَرَافَة",
+  "opts": [
+   "زَرَافَة",
+   "غَزَال",
+   "إِوَزّ"
+  ]
+ }
 ];
 
   var IMG = {
