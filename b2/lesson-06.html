@@ -88,10 +88,10 @@
   .q-text small{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.2px}
   .pic-holder{display:flex;justify-content:center;margin:0 0 16px}
   .pic{
-    width:min(210px,52vw);border-radius:18px;background:#fff;padding:8px;
+    width:min(300px,76vw);border-radius:18px;background:#fff;padding:8px;
     box-shadow:0 8px 18px rgba(66,42,120,.14);border:3px solid #ffe3a8;display:block
   }
-  .pic.big{width:min(260px,64vw)}
+  .pic.big{width:min(340px,86vw)}
   .answers{display:grid;gap:11px}
   .ans{
     font-family:inherit;font-size:clamp(20px,5.6vw,26px);font-weight:800;color:var(--ink);
@@ -193,251 +193,252 @@
 
   /* ================= بيانات اللعبة ================= */
   var QUESTIONS = [
-  {
-    "type": "pic",
-    "img": "bedroom",
-    "q": "مَا هَذِهِ؟",
-    "en": "Which room is this?",
-    "word": "غُرْفَةُ النَّوْم",
-    "opts": [
-      "غُرْفَةُ النَّوْم",
-      "غُرْفَةُ الْجُلُوس",
-      "الْمَطْبَخ"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "livingroom",
-    "q": "مَا هَذِهِ؟",
-    "en": "Which room is this?",
-    "word": "غُرْفَةُ الْجُلُوس",
-    "opts": [
-      "غُرْفَةُ الْجُلُوس",
-      "غُرْفَةُ النَّوْم",
-      "الْحَمَّام"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "bathroom",
-    "q": "مَا هَذَا؟",
-    "en": "Which room is this?",
-    "word": "الْحَمَّام",
-    "opts": [
-      "الْحَمَّام",
-      "الْمَطْبَخ",
-      "غُرْفَةُ النَّوْم"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "kitchen",
-    "q": "مَا هَذَا؟",
-    "en": "Which room is this?",
-    "word": "الْمَطْبَخ",
-    "opts": [
-      "الْمَطْبَخ",
-      "الْحَمَّام",
-      "غُرْفَةُ الْجُلُوس"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "fridge",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "ثَلَّاجَة",
-    "opts": [
-      "ثَلَّاجَة",
-      "غَسَّالَة",
-      "خِزَانَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "vacuum",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "مِكْنَسَة",
-    "opts": [
-      "مِكْنَسَة",
-      "غَسَّالَة",
-      "سَجَّادَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "washer",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "غَسَّالَة",
-    "opts": [
-      "غَسَّالَة",
-      "ثَلَّاجَة",
-      "مِكْنَسَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "wardrobe",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "خِزَانَة",
-    "opts": [
-      "خِزَانَة",
-      "طَاوِلَة",
-      "سَجَّادَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "table",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "طَاوِلَة",
-    "opts": [
-      "طَاوِلَة",
-      "خِزَانَة",
-      "سَرِير"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "carpet",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "سَجَّادَة",
-    "opts": [
-      "سَجَّادَة",
-      "طَاوِلَة",
-      "أَرِيكَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "tv",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "تِلْفَاز",
-    "opts": [
-      "تِلْفَاز",
-      "هَاتِف",
-      "مِغْطَس"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "phone",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "هَاتِف",
-    "opts": [
-      "هَاتِف",
-      "تِلْفَاز",
-      "فُرْن"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "sofa",
-    "q": "مَا هَذِهِ؟",
-    "en": "What is this?",
-    "word": "أَرِيكَة",
-    "opts": [
-      "أَرِيكَة",
-      "سَجَّادَة",
-      "خِزَانَة"
-    ]
-  },
-  {
-    "type": "pic",
-    "img": "bathtub",
-    "q": "مَا هَذَا؟",
-    "en": "What is this?",
-    "word": "مِغْطَس",
-    "opts": [
-      "مِغْطَس",
-      "فُرْن",
-      "سَرِير"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "فِي الْمَطْبَخِ ...",
-    "en": "In the kitchen there is an oven",
-    "word": "فُرْن",
-    "opts": [
-      "فُرْن",
-      "سَرِير",
-      "مِغْطَس"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "فِي غُرْفَةِ النَّوْمِ ...",
-    "en": "In the bedroom there is a bed",
-    "word": "سَرِير",
-    "opts": [
-      "سَرِير",
-      "فُرْن",
-      "أَرِيكَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "كَمْ غُرْفَةً فِي بَيْتِ أَمِين؟",
-    "en": "How many rooms are in Amin's house?",
-    "word": "أَرْبَعُ غُرَف",
-    "opts": [
-      "أَرْبَعُ غُرَف",
-      "ثَلَاثُ غُرَف",
-      "غُرْفَةٌ وَاحِدَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "فِي الْحَمَّامِ ...",
-    "en": "In the bathroom there is a bathtub",
-    "word": "مِغْطَس",
-    "opts": [
-      "مِغْطَس",
-      "أَرِيكَة",
-      "سَجَّادَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "فِي الْمَطْبَخِ فُرْنٌ وَ...",
-    "en": "In the kitchen: an oven and a ...",
-    "word": "ثَلَّاجَة",
-    "opts": [
-      "ثَلَّاجَة",
-      "سَرِير",
-      "خِزَانَة"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الْبَاءِ؟",
-    "en": "Which word starts with baa?",
-    "word": "بَيْت",
-    "opts": [
-      "بَيْت",
-      "نَوْم",
-      "فُرْن"
-    ]
-  },
-  {
-    "type": "text",
-    "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ النُّونِ؟",
-    "en": "Which word starts with noon?",
-    "word": "النَّوْم",
-    "opts": [
-      "النَّوْم",
-      "بَيْت",
-      "سَخَّان"
-    ]
-  }
+ {
+  "type": "pic",
+  "img": "bedroom",
+  "q": "مَا هَذِهِ؟",
+  "en": "Which room is this?",
+  "word": "غُرْفَةُ النَّوْم",
+  "opts": [
+   "غُرْفَةُ النَّوْم",
+   "غُرْفَةُ الْجُلُوس",
+   "الْمَطْبَخ"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "livingroom",
+  "q": "مَا هَذِهِ؟",
+  "en": "Which room is this?",
+  "word": "غُرْفَةُ الْجُلُوس",
+  "opts": [
+   "غُرْفَةُ الْجُلُوس",
+   "غُرْفَةُ النَّوْم",
+   "الْحَمَّام"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "bathroom",
+  "q": "مَا هَذَا؟",
+  "en": "Which room is this?",
+  "word": "الْحَمَّام",
+  "opts": [
+   "الْحَمَّام",
+   "الْمَطْبَخ",
+   "غُرْفَةُ النَّوْم"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "kitchen",
+  "q": "مَا هَذَا؟",
+  "en": "Which room is this?",
+  "word": "الْمَطْبَخ",
+  "opts": [
+   "الْمَطْبَخ",
+   "الْحَمَّام",
+   "غُرْفَةُ الْجُلُوس"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "fridge",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "ثَلَّاجَة",
+  "opts": [
+   "ثَلَّاجَة",
+   "غَسَّالَة",
+   "خِزَانَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "vacuum",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "مِكْنَسَة",
+  "opts": [
+   "مِكْنَسَة",
+   "غَسَّالَة",
+   "سَجَّادَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "washer",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "غَسَّالَة",
+  "opts": [
+   "غَسَّالَة",
+   "ثَلَّاجَة",
+   "مِكْنَسَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "wardrobe",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "خِزَانَة",
+  "opts": [
+   "خِزَانَة",
+   "طَاوِلَة",
+   "سَجَّادَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "table",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "طَاوِلَة",
+  "opts": [
+   "طَاوِلَة",
+   "خِزَانَة",
+   "سَرِير"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "carpet",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "سَجَّادَة",
+  "opts": [
+   "سَجَّادَة",
+   "طَاوِلَة",
+   "أَرِيكَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "tv",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "تِلْفَاز",
+  "opts": [
+   "تِلْفَاز",
+   "هَاتِف",
+   "مِغْطَس"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "phone",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "هَاتِف",
+  "opts": [
+   "هَاتِف",
+   "تِلْفَاز",
+   "فُرْن"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "sofa",
+  "q": "مَا هَذِهِ؟",
+  "en": "What is this?",
+  "word": "أَرِيكَة",
+  "opts": [
+   "أَرِيكَة",
+   "سَجَّادَة",
+   "خِزَانَة"
+  ]
+ },
+ {
+  "type": "pic",
+  "img": "bathtub",
+  "q": "مَا هَذَا؟",
+  "en": "What is this?",
+  "word": "مِغْطَس",
+  "opts": [
+   "مِغْطَس",
+   "فُرْن",
+   "سَرِير"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "فِي الْمَطْبَخِ ...",
+  "en": "In the kitchen there is an oven",
+  "word": "فُرْن",
+  "opts": [
+   "فُرْن",
+   "سَرِير",
+   "مِغْطَس"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "فِي غُرْفَةِ النَّوْمِ ...",
+  "en": "In the bedroom there is a bed",
+  "word": "سَرِير",
+  "opts": [
+   "سَرِير",
+   "فُرْن",
+   "أَرِيكَة"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "كَمْ غُرْفَةً فِي بَيْتِ أَمِين؟",
+  "en": "How many rooms are in Amin's house?",
+  "word": "أَرْبَعُ غُرَف",
+  "opts": [
+   "أَرْبَعُ غُرَف",
+   "ثَلَاثُ غُرَف",
+   "غُرْفَةٌ وَاحِدَة"
+  ],
+  "sub": "غُرْفَةُ نَوْمٍ، غُرْفَةُ جُلُوسٍ، مَطْبَخٌ، حَمَّامٌ"
+ },
+ {
+  "type": "text",
+  "q": "فِي الْحَمَّامِ ...",
+  "en": "In the bathroom there is a bathtub",
+  "word": "مِغْطَس",
+  "opts": [
+   "مِغْطَس",
+   "أَرِيكَة",
+   "سَجَّادَة"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "فِي الْمَطْبَخِ فُرْنٌ وَ...",
+  "en": "In the kitchen: an oven and a ...",
+  "word": "ثَلَّاجَة",
+  "opts": [
+   "ثَلَّاجَة",
+   "سَرِير",
+   "خِزَانَة"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ الْبَاءِ؟",
+  "en": "Which word starts with baa?",
+  "word": "بَيْت",
+  "opts": [
+   "بَيْت",
+   "نَوْم",
+   "فُرْن"
+  ]
+ },
+ {
+  "type": "text",
+  "q": "أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفِ النُّونِ؟",
+  "en": "Which word starts with noon?",
+  "word": "النَّوْم",
+  "opts": [
+   "النَّوْم",
+   "بَيْت",
+   "سَخَّان"
+  ]
+ }
 ];
 
   var IMG = {
